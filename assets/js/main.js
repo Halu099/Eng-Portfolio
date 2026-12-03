@@ -9,6 +9,37 @@
     greet: 'Hi Morteza,', wa: 'WhatsApp opened in a new tab. Just press send.', mail: 'Your email app has opened. Just press send.'
   };
 
+  // ---------- Background music (starts only after a click, browser rule) ----------
+  var music = document.getElementById('bgMusic');
+  var mBtn = document.getElementById('musicBtn');
+  function store(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function musicUI(on) {
+    mBtn.classList.toggle('playing', on);
+    mBtn.setAttribute('aria-pressed', String(on));
+    var label = on ? mBtn.dataset.pause : mBtn.dataset.play;
+    mBtn.setAttribute('aria-label', label);
+    mBtn.querySelector('.music-label').textContent = label;
+  }
+  if (music && mBtn) {
+    music.volume = 0.35;
+    mBtn.addEventListener('click', function () {
+      if (music.paused) {
+        music.play().then(function () { musicUI(true); store('music', 'on'); }).catch(function () { musicUI(false); });
+      } else {
+        music.pause(); musicUI(false); store('music', null);
+      }
+    });
+    // Continue after switching language when the browser allows it
+    if (read('music') === 'on') {
+      music.preload = 'auto';
+      var t = parseFloat(read('musicTime')) || 0;
+      music.addEventListener('loadedmetadata', function () { if (t < music.duration) music.currentTime = t; }, { once: true });
+      music.play().then(function () { musicUI(true); }).catch(function () { musicUI(false); });
+    }
+    window.addEventListener('pagehide', function () { if (!music.paused) store('musicTime', String(music.currentTime)); });
+  }
+
   // ---------- Language switch keeps the current section ----------
   document.querySelectorAll('.lang-link').forEach(function (a) {
     a.addEventListener('click', function (e) {

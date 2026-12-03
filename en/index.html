@@ -8,8 +8,9 @@
   <meta property="og:title" content="Morteza Ali | Data Analyst">
   <meta property="og:description" content="Transaction analysis, fraud detection, and reporting in the insurance industry. BNSP Associate Data Scientist.">
   <meta property="og:image" content="../assets/img/profile.jpg">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css?v=mx7jnh0p">
   <link rel="alternate" hreflang="id" href="../">
   <link rel="alternate" hreflang="en" href="./">
   <script>
@@ -28,7 +29,7 @@
 <!-- ============ HEADER / NAVIGATION ============ -->
 <header id="top" class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
   <nav class="container flex h-16 items-center justify-between">
-    <a href="#hero" class="text-lg font-semibold tracking-tight hover:text-accent transition-colors">Morteza Ali</a>
+    <a href="#hero" class="flex items-center gap-2.5 text-lg font-semibold tracking-tight transition-colors hover:text-accent"><img src="../assets/img/logo.png" alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-1 ring-line">Morteza Ali</a>
     <div class="hidden items-center gap-7 md:flex">
       <a href="#about" class="nav-link">About</a>
       <a href="#skills" class="nav-link">Skills</a>
@@ -38,9 +39,9 @@
       <a href="#contact" class="nav-link">Contact</a>
     </div>
     <div class="flex items-center gap-2">
-      <div class="flex overflow-hidden rounded-md border border-line font-mono text-xs" role="group" aria-label="Language">
-        <a href="../" class="lang-link px-2.5 py-2 text-muted hover:text-ink" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a>
-        <span class="bg-ink px-2.5 py-2 text-paper" aria-current="true">EN</span>
+      <div class="flex h-9 overflow-hidden rounded-md border border-line font-mono text-[13px] font-medium" role="group" aria-label="Language">
+        <a href="../" class="lang-link grid place-items-center px-3 text-muted hover:bg-line/50 hover:text-ink" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a>
+        <span class="grid place-items-center bg-ink px-3 text-paper" aria-current="true">EN</span>
       </div>
       <button id="themeToggle" class="btn-ghost !p-2" aria-label="Toggle light/dark theme">
         <svg class="icon dark:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
@@ -68,8 +69,10 @@
 <main>
 
 <!-- ============ HERO ============ -->
+<div class="sunset">
 <section id="hero" class="container grid items-center gap-12 py-16 md:grid-cols-[1.35fr_1fr] md:py-24">
   <div class="reveal">
+    <img src="../assets/img/gta6-logo.png" alt="Grand Theft Auto VI" width="315" height="240" class="mb-6 h-16 w-auto drop-shadow-[0_4px_16px_rgba(255,120,180,.45)] md:h-20">
     <p class="kicker">Data Analyst · Risk &amp; Insurance</p>
     <h1 class="mt-4 text-5xl font-semibold tracking-tight md:text-6xl">Morteza Ali</h1>
     <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
@@ -97,6 +100,8 @@
     </figcaption>
   </figure>
 </section>
+
+</div>
 
 <!-- ============ KEY NUMBERS ============ -->
 <section aria-label="Key numbers" class="border-y border-line bg-surface">
@@ -312,7 +317,7 @@
 </section>
 
 <!-- ============ PROJECTS ============ -->
-<section id="projects" class="section">
+<section id="projects" class="section art-bg art-vicecity">
   <div class="container">
     <div class="reveal flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-2xl">
@@ -556,7 +561,7 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section id="contact" class="section">
+<section id="contact" class="section art-bg art-keyart">
   <div class="container grid gap-12 lg:grid-cols-[1fr_1.3fr]">
     <div class="reveal">
       <p class="kicker">07 / Contact</p>
@@ -630,6 +635,14 @@
 </footer>
 
 <!-- Back to top button -->
+<!-- Music -->
+<button id="musicBtn" type="button" class="fixed bottom-5 left-5 z-30 flex h-11 items-center gap-2 rounded-full border border-line bg-surface/90 px-3.5 text-sm shadow-lg backdrop-blur transition-colors hover:border-accent" aria-pressed="false" aria-label="Play music" data-play="Play music" data-pause="Pause music">
+  <svg class="icon music-icon text-accent" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /><circle cx="18" cy="16" r="3" /><circle cx="6" cy="19" r="3" /></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="music-label hidden sm:inline">Play music</span>
+</button>
+<audio id="bgMusic" src="../assets/audio/background.mp3" preload="none" loop></audio>
+
 <a id="toTop" href="#hero" class="btn-primary fixed bottom-5 right-5 z-30 !p-3 opacity-0 pointer-events-none transition-opacity" aria-label="Back to top"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
 
 <!-- Image lightbox -->
@@ -641,6 +654,6 @@
   </figure>
 </dialog>
 
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js?v=mx7jnh0p"></script>
 </body>
 </html>
