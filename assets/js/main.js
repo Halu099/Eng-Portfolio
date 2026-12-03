@@ -2,6 +2,19 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  var ID = (root.lang || '').indexOf('id') === 0;
+  var T = ID ? {
+    greet: 'Halo Morteza,', wa: 'WhatsApp dibuka di tab baru. Tinggal tekan kirim.', mail: 'Aplikasi email dibuka. Tinggal tekan kirim.'
+  } : {
+    greet: 'Hi Morteza,', wa: 'WhatsApp opened in a new tab. Just press send.', mail: 'Your email app has opened. Just press send.'
+  };
+
+  // ---------- Language switch keeps the current section ----------
+  document.querySelectorAll('.lang-link').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (location.hash) { e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }
+    });
+  });
 
   // ---------- Light/dark theme ----------
   document.getElementById('themeToggle').addEventListener('click', function () {
@@ -37,7 +50,7 @@
   }
 
   // ---------- Count up key numbers ----------
-  var fmt = new Intl.NumberFormat('en-US');
+  var fmt = new Intl.NumberFormat(ID ? 'id-ID' : 'en-US');
   var counters = document.querySelectorAll('[data-count]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
@@ -135,13 +148,13 @@
 
     var d = new FormData(form);
     var via = e.submitter ? e.submitter.value : 'email';
-    var body = 'Hi Morteza,\n\n' + d.get('message').trim() + '\n\n' + d.get('name').trim() + ' (' + d.get('email').trim() + ')';
+    var body = T.greet + '\n\n' + d.get('message').trim() + '\n\n' + d.get('name').trim() + ' (' + d.get('email').trim() + ')';
     if (via === 'wa') {
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('*' + d.get('subject').trim() + '*\n\n' + body), '_blank', 'noopener');
-      status.textContent = 'WhatsApp opened in a new tab. Just press send.';
+      status.textContent = T.wa;
     } else {
       window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(d.get('subject').trim()) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Your email app has opened. Just press send.';
+      status.textContent = T.mail;
     }
     status.classList.remove('hidden');
     form.reset();
